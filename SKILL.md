@@ -9,9 +9,22 @@ metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRA
 
 Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
 
+## Pricing & Requirements
+
+| Feature | Free Tier | Paid Plans |
+|---------|-----------|------------|
+| Site/Unfurl | ✅ 100/day | Unlimited |
+| Screenshot | ✅ 100/day | Unlimited |
+| Scrape | ✅ 100/day | Unlimited |
+| Extract | ✅ 100/day | Unlimited |
+| Query (AI) | ❌ | ✅ |
+| **Image Generation** | ❌ | ✅ (~$0.01-0.15/image) |
+
+**Image generation requires a paid plan.** Start with a [free trial](https://dashboard.opengraph.io/register) (credit card required).
+
 ## Quick Setup
 
-1. Get your App ID at [dashboard.opengraph.io](https://dashboard.opengraph.io)
+1. **Sign up** at [dashboard.opengraph.io](https://dashboard.opengraph.io/register) — free trial available
 2. Configure (choose one):
 
 **Option A: Clawdbot config** (recommended)

@@ -146,18 +146,25 @@ User: "What pricing tiers does https://notion.so offer?"
 Assistant: [queries page with AI, returns structured answer]
 ```
 
-## Pricing
+## Pricing & Free Trial
 
-OpenGraph.io offers a free tier plus paid plans:
+| Feature | Free Tier | Paid Plans |
+|---------|-----------|------------|
+| Web extraction (unfurl, scrape, screenshot) | ✅ 100/day | Unlimited |
+| AI Query | ❌ | ✅ |
+| **Image Generation** | ❌ | ✅ |
+
+> **💡 Image generation requires a paid plan.** Start with a [free trial](https://dashboard.opengraph.io/register) (credit card required for trial).
+
+### Paid Plans
 
 | Plan | Requests/month | Price |
 |------|----------------|-------|
-| Free | 100 | $0 |
-| Starter | 10,000 | $29 |
-| Growth | 100,000 | $99 |
+| Starter | 10,000 | $29/mo |
+| Growth | 100,000 | $99/mo |
 | Enterprise | Unlimited | Custom |
 
-Image generation costs vary by complexity (~$0.01–$0.20 per image).
+Image generation: ~$0.01–$0.15 per image (billed separately via credits).
 
 ## Generated Examples
 
