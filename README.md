@@ -146,15 +146,15 @@ User: "What pricing tiers does https://notion.so offer?"
 Assistant: [queries page with AI, returns structured answer]
 ```
 
-## Pricing & Free Trial
+## Pricing
 
 | Feature | Free Tier | Paid Plans |
 |---------|-----------|------------|
-| Web extraction (unfurl, scrape, screenshot) | ✅ 100/day | Unlimited |
+| Web extraction (unfurl, scrape, screenshot) | ✅ 100/month | Unlimited |
 | AI Query | ❌ | ✅ |
-| **Image Generation** | ❌ | ✅ |
+| **Image Generation** | ✅ **4/month** | Unlimited |
 
-> **💡 Image generation requires a paid plan.** Start with a [free trial](https://dashboard.opengraph.io/register) (credit card required for trial).
+> **🎉 Try it free!** Get 4 premium image generations per month — no credit card required. [Sign up →](https://dashboard.opengraph.io/register)
 
 ### Paid Plans
 

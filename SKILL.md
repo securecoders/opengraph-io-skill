@@ -13,14 +13,16 @@ Extract web data, capture screenshots, and generate AI-powered images via OpenGr
 
 | Feature | Free Tier | Paid Plans |
 |---------|-----------|------------|
-| Site/Unfurl | ✅ 100/day | Unlimited |
-| Screenshot | ✅ 100/day | Unlimited |
-| Scrape | ✅ 100/day | Unlimited |
-| Extract | ✅ 100/day | Unlimited |
+| Site/Unfurl | ✅ 100/month | Unlimited |
+| Screenshot | ✅ 100/month | Unlimited |
+| Scrape | ✅ 100/month | Unlimited |
+| Extract | ✅ 100/month | Unlimited |
 | Query (AI) | ❌ | ✅ |
-| **Image Generation** | ❌ | ✅ (~$0.01-0.15/image) |
+| **Image Generation** | ✅ **4/month** | Unlimited |
 
-**Image generation requires a paid plan.** Start with a [free trial](https://dashboard.opengraph.io/register) (credit card required).
+> 💡 **Try image generation free!** Get 4 premium image generations per month on the free plan — no credit card required.
+
+Sign up at [dashboard.opengraph.io](https://dashboard.opengraph.io/register)
 
 ## Quick Setup
 
