@@ -159,6 +159,25 @@ OpenGraph.io offers a free tier plus paid plans:
 
 Image generation costs vary by complexity (~$0.01–$0.20 per image).
 
+## Generated Examples
+
+<p align="center">
+  <img src="examples/social-card.jpg" alt="OpenGraph.io Social Card" width="600">
+  <br><em>Social card generated with: "A modern social media card for OpenGraph.io..."</em>
+</p>
+
+<p align="center">
+  <img src="examples/architecture-diagram.png" alt="Architecture Diagram" width="600">
+  <br><em>Mermaid diagram showing MCP server architecture</em>
+</p>
+
+<p align="center">
+  <img src="examples/securecoders-card.jpg" alt="SecureCoders Card" width="600">
+  <br><em>Branded social card for SecureCoders</em>
+</p>
+
+See [examples/EXAMPLES.md](examples/EXAMPLES.md) for prompts, settings, and more.
+
 ## Support
 
 - 📖 [OpenGraph.io Documentation](https://www.opengraph.io/documentation)
