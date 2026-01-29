@@ -1,0 +1,125 @@
+---
+name: opengraph-io
+description: "Extract web data, capture screenshots, scrape content, and generate AI images via OpenGraph.io. Use when working with URLs (unfurling, previews, metadata), capturing webpage screenshots, scraping HTML content, asking questions about webpages, or generating images (diagrams, icons, social cards, QR codes). Triggers: 'get the OG tags', 'screenshot this page', 'scrape this URL', 'generate a diagram', 'create a social card', 'what does this page say about'."
+homepage: https://www.opengraph.io
+metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID"}}
+---
+
+# OpenGraph.io
+
+Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
+
+## Quick Setup
+
+1. Get your App ID at [dashboard.opengraph.io](https://dashboard.opengraph.io)
+2. Configure (choose one):
+
+**Option A: Clawdbot config** (recommended)
+```json5
+// ~/.clawdbot/clawdbot.json
+{
+  skills: {
+    entries: {
+      "opengraph-io": {
+        apiKey: "YOUR_APP_ID"
+      }
+    }
+  }
+}
+```
+
+**Option B: Environment variable**
+```bash
+export OPENGRAPH_APP_ID="YOUR_APP_ID"
+```
+
+## Available Tools
+
+### Web Data Extraction
+
+| Tool | What it does |
+|------|--------------|
+| **Site (Unfurl)** | Extract OpenGraph tags, Twitter cards, meta tags from any URL |
+| **Scrape** | Fetch raw HTML with JavaScript rendering |
+| **Screenshot** | Capture webpage screenshots (multiple sizes) |
+| **Extract** | Pull specific HTML elements (h1, h2, p, etc.) |
+| **Query** | Ask AI questions about any webpage |
+
+### AI Image Generation
+
+| Tool | What it does |
+|------|--------------|
+| **Generate Image** | Create illustrations, diagrams, icons, social cards, QR codes |
+| **Iterate Image** | Refine/modify existing generated images |
+| **Inspect Session** | View session history and asset metadata |
+| **Export Asset** | Save generated images to local filesystem |
+
+## Usage Examples
+
+### Extract OpenGraph data
+```
+"Get the OG tags from https://example.com"
+"What's the title and description for this URL?"
+```
+
+### Screenshot a webpage
+```
+"Screenshot https://securecoders.com"
+"Capture this page as an image"
+```
+
+### Ask about a webpage
+```
+"What services does this company offer?" (with URL)
+"Summarize the pricing on this page"
+```
+
+### Generate diagrams
+```
+"Create a Mermaid diagram: graph TD; A-->B-->C"
+"Generate an architecture diagram for a microservices app"
+```
+
+### Create social cards
+```
+"Generate an OG image for my blog post about AI"
+"Create a Twitter card with tech startup vibes"
+```
+
+### Generate icons
+```
+"Create a blue cloud icon"
+"Generate a modern app icon for a finance app"
+```
+
+## MCP Integration (for other AI clients)
+
+For Claude Desktop, Cursor, VS Code, etc., use the MCP server directly:
+
+```bash
+# Interactive installer
+npx opengraph-io-mcp --client cursor --app-id YOUR_APP_ID
+
+# Or configure manually in your client's MCP config:
+{
+  "mcpServers": {
+    "opengraph": {
+      "command": "npx",
+      "args": ["-y", "opengraph-io-mcp"],
+      "env": {
+        "APP_ID": "YOUR_APP_ID"
+      }
+    }
+  }
+}
+```
+
+See [references/mcp-clients.md](references/mcp-clients.md) for client-specific setup.
+
+## Image Generation Details
+
+See [references/image-generation.md](references/image-generation.md) for:
+- Aspect ratio presets (og-image, twitter-card, instagram-story, etc.)
+- Style presets (github-dark, vercel, stripe, neon-cyber, etc.)
+- Diagram templates (auth-flow, microservices, ci-cd, etc.)
+- Quality options and pricing
