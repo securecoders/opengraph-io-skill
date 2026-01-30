@@ -4,7 +4,25 @@ Real examples generated with the OpenGraph.io skill.
 
 ---
 
-## 1. Social Card Generation
+## 1. Hero Banner
+
+**Prompt:**
+> "Premium hero banner for OpenGraph.io MCP service. Dark gradient background from deep navy to black. Center shows 'OpenGraph.io' wordmark in clean white typography. Below it, five elegant glass-morphism icon cards in a horizontal row representing the core features: Link/URL icon (unfurl), Camera icon (screenshot), Code brackets (scrape), Brain/AI icon (query), and Paintbrush/Image icon (generate). Subtle glowing blue and purple accent lines connecting the icons. Modern, professional SaaS aesthetic."
+
+**Settings:**
+- kind: `social-card`
+- aspectRatio: `og-image` (1200×630)
+- stylePreset: `vercel`
+- brandColors: `["#6366F1", "#8B5CF6", "#0F172A"]`
+- quality: `high`
+
+**Result:**
+
+![OpenGraph.io Hero](opengraph-hero.jpg)
+
+---
+
+## 2. OpenGraph.io Social Card
 
 **Prompt:**
 > "A modern social media card for OpenGraph.io - a web data extraction and AI image generation API. Show icons for link/URL, screenshot camera, code brackets, and sparkles for AI. Use a dark gradient background with blue and purple accents."
@@ -21,7 +39,7 @@ Real examples generated with the OpenGraph.io skill.
 
 ---
 
-## 2. Architecture Diagram
+## 3. Architecture Diagram
 
 **Prompt:**
 > "Clean, professional enterprise architecture diagram. Crisp white background with blue (#0071CE) as primary color and yellow (#FFC220) accents. Horizontal flow: Left shows 'AI Assistant' card with Claude, Cursor, VSCode. Center shows 'MCP Server Tool Router' hub. Right shows 5 API service cards: Unfurl, Screenshot, Scrape, Query, Image Gen. Clean blue connecting lines with subtle yellow spark highlights at connection points. Flat design, minimal shadows, professional corporate aesthetic."
@@ -39,7 +57,7 @@ Real examples generated with the OpenGraph.io skill.
 
 ---
 
-## 3. Gig-Economy Promo Card
+## 4. Gig-Economy Promo Card
 
 **Prompt:**
 > "Premium OpenGraph card for DashDrop grocery delivery app signup promotion. Fresh, clean aesthetic with vibrant green gradient background. Friendly delivery person carrying a paper grocery bag with fresh vegetables visible. Bold 'DashDrop' wordmark at top. Headline 'First 10 Deliveries FREE' prominently displayed. Include subtle illustrations of fresh produce (carrots, apples, leafy greens). Modern app-style design with rounded corners and soft shadows. Warm, inviting, and trustworthy feel."
@@ -57,7 +75,7 @@ Real examples generated with the OpenGraph.io skill.
 
 ---
 
-## 4. Web Data Extraction
+## 5. Web Data Extraction
 
 **Task:** Extract metadata and capture screenshot from SecureCoders.com
 
@@ -76,7 +94,7 @@ Real examples generated with the OpenGraph.io skill.
 
 ---
 
-## 5. Web Scraping with Proxy
+## 6. Web Scraping with Proxy
 
 **Task:** Scrape weather.com through a residential proxy to avoid geo-blocking
 
@@ -106,6 +124,24 @@ GET /scrape/https%3A%2F%2Fweather.com?app_id=XXX&use_proxy=true
 - Avoiding rate limiting on high-volume requests
 - Accessing region-specific content
 - Bypassing bot detection
+
+---
+
+## 7. App Marketing Card with QR Code
+
+**Prompt:**
+> "Premium app marketing card for TaskFlow productivity app. Dark gradient background from navy to black. Left side shows iPhone mockup displaying the TaskFlow app interface with a clean task list UI. Center has bold headline 'TaskFlow' with tagline 'Organize Your Life'. Right side features a prominent QR code with 'Scan to Download' text and App Store badge below. Scattered decorative elements: checkmarks, calendar icons, productivity symbols. Modern SaaS aesthetic with blue and purple accent glows. Professional app store marketing quality."
+
+**Settings:**
+- kind: `social-card`
+- aspectRatio: `og-image` (1200×630)
+- stylePreset: `vercel`
+- brandColors: `["#6366F1", "#8B5CF6", "#0F172A"]`
+- quality: `high`
+
+**Result:**
+
+![TaskFlow App Marketing Card](qr-code.png)
 
 ---
 

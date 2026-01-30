@@ -7,9 +7,7 @@ metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["APP_ID"
 
 # OpenGraph.io
 
-<p align="center">
-  <img src="examples/opengraph-hero.jpg" alt="OpenGraph.io - Extract web data, capture screenshots, generate AI images" width="600">
-</p>
+![OpenGraph.io - Extract, Screenshot, Scrape, Query, Generate](examples/opengraph-hero.jpg)
 
 Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
 
@@ -109,6 +107,12 @@ export APP_ID="YOUR_APP_ID"
 ```
 "Create a premium app icon with glass morphism effects"
 "Generate a professional finance app icon with modern styling"
+```
+
+### Generate QR codes & app marketing
+```
+"Create a premium app marketing card with iPhone mockup and QR code"
+"Generate an App Store download card with QR code and device preview"
 ```
 
 ### Scrape with proxy

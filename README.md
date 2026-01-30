@@ -1,7 +1,7 @@
 # OpenGraph.io Skill for Clawdbot
 
 <p align="center">
-  <img src="examples/opengraph-hero.jpg" alt="OpenGraph.io - Extract web data, capture screenshots, generate AI images" width="600">
+  <img src="examples/opengraph-hero.jpg" alt="OpenGraph.io - Extract, Screenshot, Scrape, Query, Generate" width="700">
 </p>
 
 <p align="center">
@@ -237,6 +237,23 @@ Response:
   "statusCode": 200,
   "contentLength": 2830768
 }
+```
+
+### App Marketing Card with QR Code
+
+<p align="center">
+  <img src="examples/qr-code.png" alt="TaskFlow App Marketing Card" width="600">
+</p>
+
+```
+Premium app marketing card for TaskFlow productivity app. Dark gradient 
+background. Left side shows iPhone mockup displaying the app interface. 
+Center has 'TaskFlow' headline with tagline 'Organize Your Life'. Right 
+side features QR code with 'Scan to Download' and App Store badge. 
+Decorative productivity icons. Modern SaaS aesthetic.
+
+kind: social-card, aspectRatio: og-image, stylePreset: vercel,
+brandColors: ["#6366F1", "#8B5CF6", "#0F172A"], quality: high
 ```
 
 See [examples/EXAMPLES.md](examples/EXAMPLES.md) for more prompts, settings, and details.
