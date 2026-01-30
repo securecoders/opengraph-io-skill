@@ -19,67 +19,41 @@ Real examples generated with the OpenGraph.io skill.
 
 ![OpenGraph.io Social Card](social-card.jpg)
 
-**Cost:** ~$0.15 | **Time:** ~30 seconds
-
 ---
 
 ## 2. Architecture Diagram
 
 **Prompt:**
-```mermaid
-graph TD
-    subgraph Client[AI Assistant]
-        A[Claude/Cursor/VSCode]
-    end
-    subgraph MCP[OpenGraph MCP Server]
-        B[Tool Router]
-    end
-    subgraph APIs[OpenGraph.io APIs]
-        C[Site/Unfurl]
-        D[Screenshot]
-        E[Scrape]
-        F[Query]
-        G[Image Gen]
-    end
-    A -->|MCP Protocol| B
-    B --> C
-    B --> D
-    B --> E
-    B --> F
-    B --> G
-```
+> "Clean, professional enterprise architecture diagram. Crisp white background with blue (#0071CE) as primary color and yellow (#FFC220) accents. Horizontal flow: Left shows 'AI Assistant' card with Claude, Cursor, VSCode. Center shows 'MCP Server Tool Router' hub. Right shows 5 API service cards: Unfurl, Screenshot, Scrape, Query, Image Gen. Clean blue connecting lines with subtle yellow spark highlights at connection points. Flat design, minimal shadows, professional corporate aesthetic."
 
 **Settings:**
-- kind: `diagram`
-- diagramSyntax: `mermaid`
-- stylePreset: `github-dark`
+- kind: `social-card`
+- aspectRatio: `og-image` (1200×630)
+- stylePreset: `corporate`
+- brandColors: `["#0071CE", "#FFC220", "#FFFFFF"]`
 - quality: `high`
 
 **Result:**
 
 ![Architecture Diagram](architecture-diagram.png)
 
-**Cost:** ~$0.01 | **Time:** ~10 seconds
-
 ---
 
-## 3. Branded Company Card
+## 3. Gig-Economy Promo Card
 
 **Prompt:**
-> "A professional cybersecurity social media card. Dark background with a shield icon, lock symbol, and digital circuit patterns. Text: SecureCoders - Expert Cybersecurity Services. Colors: deep blue (#0A192F), electric blue (#64FFDA)."
+> "Premium OpenGraph card for DashDrop grocery delivery app signup promotion. Fresh, clean aesthetic with vibrant green gradient background. Friendly delivery person carrying a paper grocery bag with fresh vegetables visible. Bold 'DashDrop' wordmark at top. Headline 'First 10 Deliveries FREE' prominently displayed. Include subtle illustrations of fresh produce (carrots, apples, leafy greens). Modern app-style design with rounded corners and soft shadows. Warm, inviting, and trustworthy feel."
 
 **Settings:**
 - kind: `social-card`
-- aspectRatio: `og-image`
-- stylePreset: `corporate`
-- brandColors: `["#0A192F", "#64FFDA"]`
+- aspectRatio: `og-image` (1200×630)
+- stylePreset: `startup`
+- brandColors: `["#0AAD05", "#FF7009", "#003D29"]`
 - quality: `high`
 
 **Result:**
 
-![SecureCoders Card](securecoders-card.jpg)
-
-**Cost:** ~$0.15 | **Time:** ~30 seconds
+![DashDrop Promo Card](dashdrop-card.jpg)
 
 ---
 
@@ -100,7 +74,38 @@ graph TD
 ### Screenshot
 ![SecureCoders Screenshot](https://og-screenshots-prod.s3.amazonaws.com/1366x768/light/banner_block/partial_page/80/40776f4af51dec793046ffb507fefac2197ec353b5921864d2edb616275e897e/none/none.jpeg)
 
-**Cost:** ~$0.001 per request
+---
+
+## 5. Web Scraping with Proxy
+
+**Task:** Scrape weather.com through a residential proxy to avoid geo-blocking
+
+**Request:**
+```
+"Scrape https://weather.com with proxy enabled"
+```
+
+**API Call:**
+```
+GET /scrape/https%3A%2F%2Fweather.com?app_id=XXX&use_proxy=true
+```
+
+**Response (truncated):**
+```json
+{
+  "htmlContent": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"utf-8\"/>...",
+  "url": "https://weather.com/",
+  "statusCode": 200,
+  "contentType": "text/html; charset=utf-8",
+  "contentLength": 2830768
+}
+```
+
+**Use Cases:**
+- Scraping sites with geo-restrictions
+- Avoiding rate limiting on high-volume requests
+- Accessing region-specific content
+- Bypassing bot detection
 
 ---
 

@@ -1,11 +1,7 @@
 # OpenGraph.io Skill for Clawdbot
 
 <p align="center">
-  <img src="https://www.opengraph.io/wp-content/uploads/2023/07/opengraph-io-logo.png" alt="OpenGraph.io Logo" width="200">
-</p>
-
-<p align="center">
-  <strong>Extract web data • Capture screenshots • Generate AI images</strong>
+  <img src="examples/opengraph-hero.jpg" alt="OpenGraph.io - Extract web data, capture screenshots, generate AI images" width="600">
 </p>
 
 <p align="center">
@@ -146,6 +142,12 @@ User: "What pricing tiers does https://notion.so offer?"
 Assistant: [queries page with AI, returns structured answer]
 ```
 
+### Scrape with proxy
+```
+User: "Scrape https://weather.com with proxy enabled"
+Assistant: [fetches full HTML content via residential proxy, returns page data]
+```
+
 ## Pricing
 
 | Feature | Free Tier | Paid Plans |
@@ -168,22 +170,76 @@ Image generation: ~$0.01–$0.15 per image (billed separately via credits).
 
 ## Generated Examples
 
+### OpenGraph.io Social Card
+
 <p align="center">
   <img src="examples/social-card.jpg" alt="OpenGraph.io Social Card" width="600">
-  <br><em>Social card generated with: "A modern social media card for OpenGraph.io..."</em>
 </p>
+
+```
+Generate a social card for OpenGraph.io - a web data extraction and AI image 
+generation API. Include icons representing links/URLs, screenshots, code, and 
+AI sparkles. Use a dark gradient background with blue and purple accents. 
+Style: vercel, aspect ratio: og-image
+```
+
+### Architecture Diagram
 
 <p align="center">
   <img src="examples/architecture-diagram.png" alt="Architecture Diagram" width="600">
-  <br><em>Mermaid diagram showing MCP server architecture</em>
 </p>
+
+```
+Clean, professional enterprise architecture diagram. Crisp white background 
+with blue (#0071CE) as primary color and yellow (#FFC220) accents. 
+Horizontal flow: Left shows 'AI Assistant' card with Claude, Cursor, VSCode. 
+Center shows 'MCP Server Tool Router' hub. Right shows 5 API service cards: 
+Unfurl, Screenshot, Scrape, Query, Image Gen. Clean blue connecting lines 
+with subtle yellow spark highlights at connection points. Flat design, 
+minimal shadows, professional corporate aesthetic.
+
+kind: social-card, aspectRatio: og-image, stylePreset: corporate,
+brandColors: ["#0071CE", "#FFC220", "#FFFFFF"], quality: high
+```
+
+### DashDrop Signup Promo Card
 
 <p align="center">
-  <img src="examples/securecoders-card.jpg" alt="SecureCoders Card" width="600">
-  <br><em>Branded social card for SecureCoders</em>
+  <img src="examples/dashdrop-card.jpg" alt="DashDrop Gig Economy Signup Card" width="600">
 </p>
 
-See [examples/EXAMPLES.md](examples/EXAMPLES.md) for prompts, settings, and more.
+```
+Premium OpenGraph card for DashDrop grocery delivery app signup promotion. 
+Fresh, clean aesthetic with vibrant green gradient background. Friendly 
+delivery person carrying a paper grocery bag with fresh vegetables visible. 
+Bold 'DashDrop' wordmark at top. Headline 'First 10 Deliveries FREE' 
+prominently displayed. Include subtle illustrations of fresh produce 
+(carrots, apples, leafy greens). Modern app-style design with rounded 
+corners and soft shadows. Warm, inviting, and trustworthy feel.
+
+kind: social-card, aspectRatio: og-image, stylePreset: startup,
+brandColors: ["#0AAD05", "#FF7009", "#003D29"], quality: high
+```
+
+### Web Scraping with Proxy
+
+Scrape geo-restricted or bot-protected sites through residential proxies:
+
+```
+User: "Scrape https://weather.com with proxy enabled"
+
+API: GET /scrape/{url}?app_id=XXX&use_proxy=true
+
+Response:
+{
+  "htmlContent": "<!DOCTYPE html><html>...",
+  "url": "https://weather.com/",
+  "statusCode": 200,
+  "contentLength": 2830768
+}
+```
+
+See [examples/EXAMPLES.md](examples/EXAMPLES.md) for more prompts, settings, and details.
 
 ## Support
 

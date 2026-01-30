@@ -2,10 +2,14 @@
 name: opengraph-io
 description: "Extract web data, capture screenshots, scrape content, and generate AI images via OpenGraph.io. Use when working with URLs (unfurling, previews, metadata), capturing webpage screenshots, scraping HTML content, asking questions about webpages, or generating images (diagrams, icons, social cards, QR codes). Triggers: 'get the OG tags', 'screenshot this page', 'scrape this URL', 'generate a diagram', 'create a social card', 'what does this page say about'."
 homepage: https://www.opengraph.io
-metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID"}}
+metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["APP_ID"]},"primaryEnv":"APP_ID"}}
 ---
 
 # OpenGraph.io
+
+<p align="center">
+  <img src="examples/opengraph-hero.jpg" alt="OpenGraph.io - Extract web data, capture screenshots, generate AI images" width="600">
+</p>
 
 Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
 
@@ -45,7 +49,7 @@ Sign up at [dashboard.opengraph.io](https://dashboard.opengraph.io/register)
 
 **Option B: Environment variable**
 ```bash
-export OPENGRAPH_APP_ID="YOUR_APP_ID"
+export APP_ID="YOUR_APP_ID"
 ```
 
 ## Available Tools
@@ -91,20 +95,26 @@ export OPENGRAPH_APP_ID="YOUR_APP_ID"
 
 ### Generate diagrams
 ```
-"Create a Mermaid diagram: graph TD; A-->B-->C"
-"Generate an architecture diagram for a microservices app"
+"Create a premium architecture diagram with professional styling"
+"Generate a stunning Mermaid flowchart: graph TD; A-->B-->C"
 ```
 
 ### Create social cards
 ```
-"Generate an OG image for my blog post about AI"
-"Create a Twitter card with tech startup vibes"
+"Generate a premium OG image for my blog post about AI"
+"Create a professional Twitter card with modern SaaS aesthetic"
 ```
 
 ### Generate icons
 ```
-"Create a blue cloud icon"
-"Generate a modern app icon for a finance app"
+"Create a premium app icon with glass morphism effects"
+"Generate a professional finance app icon with modern styling"
+```
+
+### Scrape with proxy
+```
+"Scrape https://weather.com with proxy enabled"
+"Fetch the HTML from this geo-blocked site using a proxy"
 ```
 
 ## MCP Integration (for other AI clients)

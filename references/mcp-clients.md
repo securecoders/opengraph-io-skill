@@ -174,5 +174,5 @@ Config location: `~/.cline/mcp_config.json`
 - Check logs in your client's developer tools
 
 ### Rate limits?
-- Free tier: 100 requests/day
+- Free tier: 100 requests/month
 - Check usage at [dashboard.opengraph.io](https://dashboard.opengraph.io)
