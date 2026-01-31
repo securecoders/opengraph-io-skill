@@ -18,7 +18,7 @@ Real examples generated with the OpenGraph.io skill.
 
 **Result:**
 
-![OpenGraph.io Hero](opengraph-hero.jpg)
+![OpenGraph.io Hero](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/opengraph-hero.jpg)
 
 ---
 
@@ -35,7 +35,7 @@ Real examples generated with the OpenGraph.io skill.
 
 **Result:**
 
-![OpenGraph.io Social Card](social-card.jpg)
+![OpenGraph.io Social Card](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/social-card.jpg)
 
 ---
 
@@ -53,7 +53,7 @@ Real examples generated with the OpenGraph.io skill.
 
 **Result:**
 
-![Architecture Diagram](architecture-diagram.png)
+![Architecture Diagram](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/architecture-diagram.png)
 
 ---
 
@@ -71,7 +71,7 @@ Real examples generated with the OpenGraph.io skill.
 
 **Result:**
 
-![DashDrop Promo Card](dashdrop-card.jpg)
+![DashDrop Promo Card](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/dashdrop-card.jpg)
 
 ---
 
@@ -141,7 +141,7 @@ GET /scrape/https%3A%2F%2Fweather.com?app_id=XXX&use_proxy=true
 
 **Result:**
 
-![TaskFlow App Marketing Card](qr-code.png)
+![TaskFlow App Marketing Card](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/qr-code.png)
 
 ---
 

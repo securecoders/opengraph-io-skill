@@ -7,7 +7,7 @@ metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRA
 
 # OpenGraph.io
 
-![OpenGraph.io - Extract, Screenshot, Scrape, Query, Generate](examples/opengraph-hero.jpg)
+![OpenGraph.io - Extract, Screenshot, Scrape, Query, Generate](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/opengraph-hero.jpg)
 
 Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
 
