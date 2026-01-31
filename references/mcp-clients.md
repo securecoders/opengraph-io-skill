@@ -27,7 +27,7 @@ Config location:
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -39,7 +39,7 @@ Config location:
 One-command installation:
 
 ```bash
-claude mcp add --transport stdio --env APP_ID=YOUR_APP_ID opengraph -- npx -y opengraph-io-mcp
+claude mcp add --transport stdio --env OPENGRAPH_APP_ID=YOUR_APP_ID opengraph -- npx -y opengraph-io-mcp
 ```
 
 ### Cursor
@@ -53,7 +53,7 @@ Config location: `~/.cursor/mcp.json`
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -80,7 +80,7 @@ Config location: `.vscode/mcp.json` (project) or User Settings
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "${input:opengraph-app-id}"
+        "OPENGRAPH_APP_ID": "${input:opengraph-app-id}"
       }
     }
   }
@@ -98,7 +98,7 @@ Config location: `~/.codeium/windsurf/mcp_config.json`
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -116,7 +116,7 @@ Add to your JetBrains AI Assistant MCP configuration:
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -136,7 +136,7 @@ Note: Zed uses `context_servers` instead of `mcpServers`:
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -154,7 +154,7 @@ Config location: `~/.cline/mcp_config.json`
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
@@ -166,11 +166,11 @@ Config location: `~/.cline/mcp_config.json`
 ### Tools not showing up?
 1. Restart your AI client after config changes
 2. Check the server is running: `npx opengraph-io-mcp --help`
-3. Verify your APP_ID is valid at [dashboard.opengraph.io](https://dashboard.opengraph.io)
+3. Verify your OPENGRAPH_APP_ID is valid at [dashboard.opengraph.io](https://dashboard.opengraph.io)
 
 ### Connection issues?
 - Ensure Node.js 18+ is installed
-- Try running manually: `APP_ID=xxx npx opengraph-io-mcp`
+- Try running manually: `OPENGRAPH_APP_ID=xxx npx opengraph-io-mcp`
 - Check logs in your client's developer tools
 
 ### Rate limits?

@@ -2,7 +2,7 @@
 name: opengraph-io
 description: "Extract web data, capture screenshots, scrape content, and generate AI images via OpenGraph.io. Use when working with URLs (unfurling, previews, metadata), capturing webpage screenshots, scraping HTML content, asking questions about webpages, or generating images (diagrams, icons, social cards, QR codes). Triggers: 'get the OG tags', 'screenshot this page', 'scrape this URL', 'generate a diagram', 'create a social card', 'what does this page say about'."
 homepage: https://www.opengraph.io
-metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["APP_ID"]},"primaryEnv":"APP_ID"}}
+metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID"}}
 ---
 
 # OpenGraph.io
@@ -47,7 +47,7 @@ Sign up at [dashboard.opengraph.io](https://dashboard.opengraph.io/register)
 
 **Option B: Environment variable**
 ```bash
-export APP_ID="YOUR_APP_ID"
+export OPENGRAPH_APP_ID="YOUR_APP_ID"
 ```
 
 ## Available Tools
@@ -136,7 +136,7 @@ npx opengraph-io-mcp --client cursor --app-id YOUR_APP_ID
       "command": "npx",
       "args": ["-y", "opengraph-io-mcp"],
       "env": {
-        "APP_ID": "YOUR_APP_ID"
+        "OPENGRAPH_APP_ID": "YOUR_APP_ID"
       }
     }
   }
