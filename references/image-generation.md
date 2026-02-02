@@ -6,11 +6,30 @@ OpenGraph.io's image generation API creates professional images via AI.
 
 | Kind | Description | Best for |
 |------|-------------|----------|
-| `illustration` | General AI-generated images | Hero images, backgrounds |
+| `illustration` | General AI-generated images | Hero images, backgrounds, **premium QR marketing cards** |
 | `diagram` | Technical diagrams from Mermaid/D2/Vega | Architecture, flows, ERDs |
 | `icon` | App icons and logos | Branding, UI elements |
 | `social-card` | OG images for social sharing | Blog posts, link previews |
-| `qr-code` | QR codes with optional styling | Links, app downloads |
+| `qr-code` | Basic functional QR codes | Simple QR code generation |
+
+## QR Code Options
+
+**Basic QR Code** (`kind: "qr-code"`):  
+Generates just the functional QR code with minimal styling. Use when you need to embed the code in your own designs.
+
+**Premium QR Marketing Card** (`kind: "illustration"`):  
+Generates a complete marketing asset with the QR code as part of a professionally designed composition - gradients, 3D elements, CTAs, device mockups, etc. Describe the full design in your prompt.
+
+Example premium QR prompt:
+```
+"Premium marketing card with QR code for https://myapp.com, cosmic purple gradient 
+with floating 3D spheres, glowing accents, 'SCAN TO DOWNLOAD' call-to-action"
+
+kind: "illustration"
+aspectRatio: "square"
+outputStyle: "premium"
+brandColors: ["#6B4CE6", "#9B6DFF"]
+```
 
 ## Aspect Ratio Presets
 

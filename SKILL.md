@@ -162,8 +162,29 @@ When users ask in natural language, translate to the appropriate API call:
 | "Scrape the HTML from URL" | `GET /scrape/{url}` |
 | "What does this page say about X?" | `POST /query/{url}` |
 | "Generate a QR code for URL" | `POST /image-agent/sessions/{id}/generate` with `kind: "qr-code"` |
+| "Create a premium QR marketing card" | `POST /image-agent/sessions/{id}/generate` with `kind: "illustration"` + design in prompt |
 | "Create a social card for my blog" | `POST /image-agent/sessions/{id}/generate` with `kind: "social-card"` |
 | "Make an architecture diagram" | `POST /image-agent/sessions/{id}/generate` with `kind: "diagram"` |
+
+### QR Code Options
+
+**Basic QR Code** (`kind: "qr-code"`): Generates just the functional QR code with minimal styling.
+
+**Premium QR Marketing Card** (`kind: "illustration"`): Generates a complete marketing asset with the QR code embedded in a professionally designed composition - gradients, 3D elements, CTAs, device mockups, etc.
+
+```bash
+# Premium QR marketing card example
+curl -s -X POST "https://opengraph.io/image-agent/sessions/${SESSION_ID}/generate?app_id=${OPENGRAPH_APP_ID}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Premium marketing card with QR code for https://myapp.com, cosmic purple gradient background with floating 3D spheres, glowing accents, SCAN TO DOWNLOAD call-to-action",
+    "kind": "illustration",
+    "aspectRatio": "square",
+    "outputStyle": "premium",
+    "brandColors": ["#6B4CE6", "#9B6DFF"],
+    "stylePreferences": "modern, cosmic, premium marketing, 3D elements"
+  }'
+```
 
 ---
 
@@ -193,6 +214,7 @@ See [references/mcp-clients.md](references/mcp-clients.md) for client-specific s
 
 ## More Details
 
+- [references/for-ai-agents.md](references/for-ai-agents.md) — **AI agent reference** (tool schemas, decision trees, patterns)
 - [references/api-reference.md](references/api-reference.md) — Full API documentation
 - [references/image-generation.md](references/image-generation.md) — Image presets, styles, templates
 - [references/mcp-clients.md](references/mcp-clients.md) — MCP client configurations
