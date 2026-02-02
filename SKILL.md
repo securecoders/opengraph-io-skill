@@ -1,9 +1,9 @@
 ---
 name: opengraph-io
-version: 1.0.0
+version: 1.1.0
 description: "Extract web data, capture screenshots, scrape content, and generate AI images via OpenGraph.io. Use when working with URLs (unfurling, previews, metadata), capturing webpage screenshots, scraping HTML content, asking questions about webpages, or generating images (diagrams, icons, social cards, QR codes). Triggers: 'get the OG tags', 'screenshot this page', 'scrape this URL', 'generate a diagram', 'create a social card', 'what does this page say about'."
 homepage: https://www.opengraph.io
-metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["npx"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID"}}
+metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["curl"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID","install":[{"id":"mcp","kind":"npm","package":"opengraph-io-mcp","global":true,"bins":["opengraph-io-mcp"],"label":"Install MCP server (optional, for other AI clients)"}]}}
 ---
 
 # OpenGraph.io
@@ -51,86 +51,131 @@ Sign up at [dashboard.opengraph.io](https://dashboard.opengraph.io/register)
 export OPENGRAPH_APP_ID="YOUR_APP_ID"
 ```
 
-## Available Tools
+---
 
-### Web Data Extraction
+## Clawdbot Usage (REST API)
 
-| Tool | What it does |
-|------|--------------|
-| **Site (Unfurl)** | Extract OpenGraph tags, Twitter cards, meta tags from any URL |
-| **Scrape** | Fetch raw HTML with JavaScript rendering |
-| **Screenshot** | Capture webpage screenshots (multiple sizes) |
-| **Extract** | Pull specific HTML elements (h1, h2, p, etc.) |
-| **Query** | Ask AI questions about any webpage |
+Use `curl` with the `OPENGRAPH_APP_ID` environment variable. Base URL: `https://opengraph.io/api/1.1/`
 
-### AI Image Generation
+### Extract OpenGraph Data (Site/Unfurl)
 
-| Tool | What it does |
-|------|--------------|
-| **Generate Image** | Create illustrations, diagrams, icons, social cards, QR codes |
-| **Iterate Image** | Refine/modify existing generated images |
-| **Inspect Session** | View session history and asset metadata |
-| **Export Asset** | Save generated images to local filesystem |
-
-## Usage Examples
-
-### Extract OpenGraph data
-```
-"Get the OG tags from https://example.com"
-"What's the title and description for this URL?"
+```bash
+# Get OG tags from a URL
+curl -s "https://opengraph.io/api/1.1/site/$(echo -n 'https://example.com' | jq -sRr @uri)?app_id=${OPENGRAPH_APP_ID}"
 ```
 
-### Screenshot a webpage
-```
-"Screenshot https://securecoders.com"
-"Capture this page as an image"
+Response includes `hybridGraph.title`, `hybridGraph.description`, `hybridGraph.image`, etc.
+
+### Screenshot a Webpage
+
+```bash
+# Capture screenshot (dimensions: sm, md, lg, xl)
+curl -s "https://opengraph.io/api/1.1/screenshot/$(echo -n 'https://example.com' | jq -sRr @uri)?app_id=${OPENGRAPH_APP_ID}&dimensions=lg"
 ```
 
-### Ask about a webpage
-```
-"What services does this company offer?" (with URL)
-"Summarize the pricing on this page"
+Response: `{ "screenshotUrl": "https://..." }`
+
+### Scrape HTML Content
+
+```bash
+# Fetch rendered HTML (with optional proxy)
+curl -s "https://opengraph.io/api/1.1/scrape/$(echo -n 'https://example.com' | jq -sRr @uri)?app_id=${OPENGRAPH_APP_ID}&use_proxy=true"
 ```
 
-### Generate diagrams
-```
-"Create a premium architecture diagram with professional styling"
-"Generate a stunning Mermaid flowchart: graph TD; A-->B-->C"
+### Extract Specific Elements
+
+```bash
+# Pull h1, h2, p tags
+curl -s "https://opengraph.io/api/1.1/extract/$(echo -n 'https://example.com' | jq -sRr @uri)?app_id=${OPENGRAPH_APP_ID}&html_elements=h1,h2,p"
 ```
 
-### Create social cards
-```
-"Generate a premium OG image for my blog post about AI"
-"Create a professional Twitter card with modern SaaS aesthetic"
+### Query (Ask AI About a Page)
+
+```bash
+curl -s -X POST "https://opengraph.io/api/1.1/query/$(echo -n 'https://example.com' | jq -sRr @uri)?app_id=${OPENGRAPH_APP_ID}" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "What services does this company offer?"}'
 ```
 
-### Generate icons
-```
-"Create a premium app icon with glass morphism effects"
-"Generate a professional finance app icon with modern styling"
+---
+
+## Image Generation (REST API)
+
+Base URL: `https://opengraph.io/image-agent/`
+
+### Step 1: Create a Session
+
+```bash
+SESSION=$(curl -s -X POST "https://opengraph.io/image-agent/sessions?app_id=${OPENGRAPH_APP_ID}" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my-session"}')
+SESSION_ID=$(echo $SESSION | jq -r '.sessionId')
 ```
 
-### Generate QR codes & app marketing
-```
-"Create a premium app marketing card with iPhone mockup and QR code"
-"Generate an App Store download card with QR code and device preview"
+### Step 2: Generate an Image
+
+```bash
+curl -s -X POST "https://opengraph.io/image-agent/sessions/${SESSION_ID}/generate?app_id=${OPENGRAPH_APP_ID}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "A beautiful QR code linking to https://example.com with modern gradient design",
+    "kind": "qr-code",
+    "aspectRatio": "square",
+    "quality": "high"
+  }'
 ```
 
-### Scrape with proxy
-```
-"Scrape https://weather.com with proxy enabled"
-"Fetch the HTML from this geo-blocked site using a proxy"
+**Image kinds:** `illustration`, `diagram`, `icon`, `social-card`, `qr-code`
+
+**Style presets:** `github-dark`, `vercel`, `stripe`, `neon-cyber`, `pastel`, `minimal-mono`
+
+**Aspect ratios:** `square`, `og-image` (1200×630), `twitter-card`, `instagram-story`, etc.
+
+### Step 3: Download the Asset
+
+```bash
+ASSET_ID="<from-generate-response>"
+curl -s "https://opengraph.io/image-agent/assets/${ASSET_ID}/file?app_id=${OPENGRAPH_APP_ID}" -o output.png
 ```
 
-## MCP Integration (for other AI clients)
+### Step 4: Iterate (Refine an Image)
 
-For Claude Desktop, Cursor, VS Code, etc., use the MCP server directly:
+```bash
+curl -s -X POST "https://opengraph.io/image-agent/sessions/${SESSION_ID}/iterate?app_id=${OPENGRAPH_APP_ID}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "assetId": "<previous-asset-id>",
+    "prompt": "Change the background to blue"
+  }'
+```
+
+---
+
+## Natural Language Examples
+
+When users ask in natural language, translate to the appropriate API call:
+
+| User says | API to use |
+|-----------|------------|
+| "Get the OG tags from URL" | `GET /site/{url}` |
+| "Screenshot this page" | `GET /screenshot/{url}` |
+| "Scrape the HTML from URL" | `GET /scrape/{url}` |
+| "What does this page say about X?" | `POST /query/{url}` |
+| "Generate a QR code for URL" | `POST /image-agent/sessions/{id}/generate` with `kind: "qr-code"` |
+| "Create a social card for my blog" | `POST /image-agent/sessions/{id}/generate` with `kind: "social-card"` |
+| "Make an architecture diagram" | `POST /image-agent/sessions/{id}/generate` with `kind: "diagram"` |
+
+---
+
+## MCP Integration (for Claude Desktop, Cursor, etc.)
+
+For AI clients that support MCP, use the MCP server:
 
 ```bash
 # Interactive installer
 npx opengraph-io-mcp --client cursor --app-id YOUR_APP_ID
 
-# Or configure manually in your client's MCP config:
+# Or configure manually:
 {
   "mcpServers": {
     "opengraph": {
@@ -146,10 +191,8 @@ npx opengraph-io-mcp --client cursor --app-id YOUR_APP_ID
 
 See [references/mcp-clients.md](references/mcp-clients.md) for client-specific setup.
 
-## Image Generation Details
+## More Details
 
-See [references/image-generation.md](references/image-generation.md) for:
-- Aspect ratio presets (og-image, twitter-card, instagram-story, etc.)
-- Style presets (github-dark, vercel, stripe, neon-cyber, etc.)
-- Diagram templates (auth-flow, microservices, ci-cd, etc.)
-- Quality options and pricing
+- [references/api-reference.md](references/api-reference.md) — Full API documentation
+- [references/image-generation.md](references/image-generation.md) — Image presets, styles, templates
+- [references/mcp-clients.md](references/mcp-clients.md) — MCP client configurations
