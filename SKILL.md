@@ -1,6 +1,6 @@
 ---
 name: opengraph-io
-version: 1.2.0
+version: 1.3.0
 description: "Extract web data, capture screenshots, scrape content, and generate AI images via OpenGraph.io. Use when working with URLs (unfurling, previews, metadata), capturing webpage screenshots, scraping HTML content, asking questions about webpages, or generating images (diagrams, icons, social cards, QR codes). Triggers: 'get the OG tags', 'screenshot this page', 'scrape this URL', 'generate a diagram', 'create a social card', 'what does this page say about'."
 homepage: https://www.opengraph.io
 metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["curl"],"env":["OPENGRAPH_APP_ID"]},"primaryEnv":"OPENGRAPH_APP_ID","install":[{"id":"mcp","kind":"npm","package":"opengraph-io-mcp","global":true,"bins":["opengraph-io-mcp"],"label":"Install MCP server (optional, for other AI clients)"}]}}
@@ -11,6 +11,48 @@ metadata: {"clawdbot":{"emoji":"🔗","requires":{"bins":["curl"],"env":["OPENGR
 ![OpenGraph.io - Extract, Screenshot, Scrape, Query, Generate](https://raw.githubusercontent.com/securecoders/opengraph-io-skill/main/examples/opengraph-hero.jpg)
 
 Extract web data, capture screenshots, and generate AI-powered images via OpenGraph.io APIs.
+
+> 🤖 **AI Agents:** For complete parameter docs and patterns, also read [references/for-ai-agents.md](references/for-ai-agents.md).
+
+---
+
+## Quick Decision Guide
+
+### "I need data from a URL"
+| Need | Endpoint |
+|------|----------|
+| Meta tags / link preview data | `GET /site/{url}` |
+| Raw HTML content | `GET /scrape/{url}` (add `use_proxy=true` if geo-blocked) |
+| Specific elements (h1, h2, p) | `GET /extract/{url}?html_elements=h1,h2,p` |
+| AI answer about the page | `POST /query/{url}` ⚠️ paid |
+| Visual screenshot | `GET /screenshot/{url}` |
+
+### "I need to generate an image"
+| Need | Settings |
+|------|----------|
+| Technical diagram | `kind: "diagram"` — use `diagramCode` + `diagramFormat` for control |
+| App icon/logo | `kind: "icon"` — set `transparent: true` |
+| Social card (OG/Twitter) | `kind: "social-card"` — use `aspectRatio: "og-image"` |
+| Basic QR code | `kind: "qr-code"` |
+| **Premium QR marketing card** | `kind: "illustration"` — describe full design in prompt |
+| General illustration | `kind: "illustration"` |
+
+### QR Code: Basic vs Premium
+
+**Basic** (`kind: "qr-code"`): Just the functional QR code.
+
+**Premium** (`kind: "illustration"`): Full marketing asset with QR embedded in designed composition (gradients, 3D elements, CTAs, device mockups). Example prompt:
+```
+"Premium marketing card with QR code for https://myapp.com, cosmic purple gradient 
+with floating 3D spheres, glowing accents, 'SCAN TO DOWNLOAD' call-to-action"
+```
+
+### Diagram Tips
+- Use `diagramCode` + `diagramFormat` for reliable syntax (bypasses AI generation)
+- Use `outputStyle: "standard"` for structure-critical diagrams (premium may alter layout)
+- ❌ Don't mix syntax with description: `"graph LR A-->B make it pretty"` will fail
+
+---
 
 ## Pricing & Requirements
 
