@@ -257,6 +257,8 @@ See [references/mcp-clients.md](references/mcp-clients.md) for client-specific s
 ## More Details
 
 - [references/for-ai-agents.md](references/for-ai-agents.md) — **AI agent reference** (tool schemas, decision trees, patterns)
-- [references/api-reference.md](references/api-reference.md) — Full API documentation
+- [references/api-reference.md](references/api-reference.md) — **Complete API documentation** (all endpoints, parameters, response schemas)
+- [references/platform-support.md](references/platform-support.md) — **Platform support guide** (YouTube, Vimeo, TikTok, social media, e-commerce)
+- [references/troubleshooting.md](references/troubleshooting.md) — **Troubleshooting guide** (common errors, debugging tips)
 - [references/image-generation.md](references/image-generation.md) — Image presets, styles, templates
 - [references/mcp-clients.md](references/mcp-clients.md) — MCP client configurations
